@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 380px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      padding: 16px;
+      background: #1a1a2e;
+      color: #e0e0e0;
+    }
+    h1 {
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .section {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 4px;
+      color: #aaa;
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      background: #16213e;
+      color: #e0e0e0;
+      font-size: 13px;
+    }
+    .folder-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .folder-row input {
+      flex: 1;
+    }
+    #pickFolderBtn {
+      width: auto;
+      padding: 8px 14px;
+      font-size: 12px;
+      white-space: nowrap;
+      background: #2c3e50;
+      color: #fff;
+      border: 1px solid #444;
+    }
+    #pickFolderBtn:hover { background: #34495e; }
+
+    #folderStatus {
+      font-size: 11px;
+      margin-top: 4px;
+      color: #2ecc71;
+      min-height: 16px;
+    }
+    #folderStatus.not-set { color: #e67e22; }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    #exportBtn {
+      background: #0f3460;
+      color: #fff;
+    }
+    #exportBtn:hover { background: #1a5276; }
+    #exportAllBtn {
+      background: #533483;
+      color: #fff;
+      margin-top: 8px;
+    }
+    #exportAllBtn:hover { background: #6c3fa0; }
+    #cancelBtn {
+      background: #c0392b;
+      color: #fff;
+      margin-top: 8px;
+      display: none;
+    }
+    #cancelBtn:hover { background: #e74c3c; }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #progressContainer {
+      margin-top: 12px;
+      display: none;
+    }
+    #progressBar {
+      width: 100%;
+      height: 8px;
+      background: #16213e;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 6px;
+      border: 1px solid #333;
+    }
+    #progressFill {
+      height: 100%;
+      background: linear-gradient(90deg, #533483, #0f3460);
+      width: 0%;
+      transition: width 0.3s ease;
+      border-radius: 4px;
+    }
+    #progressText {
+      font-size: 11px;
+      color: #7ec8e3;
+      word-wrap: break-word;
+    }
+
+    #status {
+      margin-top: 10px;
+      font-size: 12px;
+      min-height: 18px;
+      color: #7ec8e3;
+      word-wrap: break-word;
+    }
+    .error { color: #e74c3c !important; }
+    .success { color: #2ecc71 !important; }
+
+    .info-box {
+      margin-top: 12px;
+      padding: 8px;
+      background: #16213e;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #888;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <h1>ChatGPT Exporter</h1>
+
+  <div class="section">
+    <label>Destination Folder</label>
+    <div class="folder-row">
+      <input type="text" id="folderPath" placeholder="No folder selected" readonly>
+      <button id="pickFolderBtn">Browse</button>
+    </div>
+    <div id="folderStatus" class="not-set">Pick a folder to save conversations into year/month subfolders</div>
+  </div>
+
+  <div class="section">
+    <label>Format</label>
+    <select id="format">
+      <option value="json">JSON (one file per conversation)</option>
+      <option value="jsonl">JSONL (one file per month)</option>
+    </select>
+  </div>
+
+  <button id="exportBtn">Export Current Conversation</button>
+  <button id="exportAllBtn">Export All Conversations</button>
+  <button id="cancelBtn">Cancel Export</button>
+
+  <div id="progressContainer">
+    <div id="progressBar"><div id="progressFill"></div></div>
+    <div id="progressText"></div>
+  </div>
+
+  <div id="status"></div>
+
+  <div class="info-box">
+    Saves to: folder / YYYY / MM - MonthName / conversation.json<br>
+    Creates year and month folders automatically.<br>
+    Maintains an index.json - re-runs skip already exported conversations.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
